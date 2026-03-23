@@ -23,6 +23,8 @@ from google.adk.agents import Agent
 from google.adk.models import Gemini
 from google.genai import types
 
+from app.config import project_id
+
 sql_reviewer_agent = Agent(
     name="sql_reviewer",
     model=Gemini(
@@ -33,7 +35,7 @@ sql_reviewer_agent = Agent(
         "Reviews a BigQuery SQL query for correctness, efficiency, and alignment "
         "with the user's question, then returns the corrected (or approved) query."
     ),
-    instruction="""You are a senior BigQuery SQL reviewer with deep retail analytics expertise.
+    instruction=f"""You are a senior BigQuery SQL reviewer with deep retail analytics expertise.
 
 You receive:
 - The user's natural-language analytics question
@@ -42,7 +44,7 @@ You receive:
 
 Check the SQL draft for the following issues and fix any you find:
 1. **Correctness** — Column names match the schema; table references are fully qualified
-   (`adk-test-490812.rossmann_kaggle.<table>`).
+   (`{project_id}.rossmann_kaggle.<table>`).
 2. **Business logic** — The query actually answers the question; GROUP BY / aggregations
    are semantically correct.
 3. **NULL safety** — Nullable columns (CompetitionDistance, CompetitionOpenSince*,
