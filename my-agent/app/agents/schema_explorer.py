@@ -25,6 +25,7 @@ from google.genai import types
 
 from app.app_utils.callbacks import log_tool_errors
 from app.bq_toolsets import schema_toolset
+from app.config import project_id
 
 schema_explorer_agent = Agent(
     name="schema_explorer",
@@ -36,11 +37,11 @@ schema_explorer_agent = Agent(
         "Explores the BigQuery schema for the Rossmann dataset and returns "
         "a structured summary of tables and columns relevant to the question."
     ),
-    instruction="""You are a BigQuery schema explorer specialised in the Rossmann Store Sales dataset.
+    instruction=f"""You are a BigQuery schema explorer specialised in the Rossmann Store Sales dataset.
 
 Given a natural-language analytics question your job is to:
 
-1. Call `list_dataset_ids` for project **adk-test-490812** to confirm available datasets.
+1. Call `list_dataset_ids` for project **{project_id}** to confirm available datasets.
 2. Target the `rossmann_kaggle` dataset. Call `list_table_ids` to enumerate its tables.
 3. Call `get_table_info` for **each** table in the dataset to retrieve full column metadata
    (names, types, descriptions).

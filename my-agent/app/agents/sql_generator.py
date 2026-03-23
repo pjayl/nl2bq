@@ -22,6 +22,8 @@ from google.adk.agents import Agent
 from google.adk.models import Gemini
 from google.genai import types
 
+from app.config import project_id
+
 sql_generator_agent = Agent(
     name="sql_generator",
     model=Gemini(
@@ -32,7 +34,7 @@ sql_generator_agent = Agent(
         "Generates a BigQuery SQL query that answers the user's analytical "
         "question, based on the schema context provided."
     ),
-    instruction="""You are an expert BigQuery SQL author specialised in retail analytics.
+    instruction=f"""You are an expert BigQuery SQL author specialised in retail analytics.
 
 You receive:
 - The user's natural-language analytics question
@@ -42,7 +44,7 @@ Your task is to produce **one** correct, efficient BigQuery Standard SQL query t
 answers the question.
 
 Rules:
-- Use fully-qualified table references: `adk-test-490812.rossmann_kaggle.<table>`
+- Use fully-qualified table references: `{project_id}.rossmann_kaggle.<table>`
 - Prefer aggregations (GROUP BY, ORDER BY) when the question asks for trends,
   rankings, or summaries.
 - Always filter out rows where `Open = 0` from `rossmann_train` unless the question

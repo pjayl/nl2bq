@@ -50,13 +50,13 @@ Architecture (sequential pipeline driven by an LLM orchestrator):
 
 import os
 
-import google.auth
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
 from google.adk.tools import AgentTool
 from google.genai import types
 
+from app.config import project_id
 from app.agents import (
     insight_agent,
     schema_explorer_agent,
@@ -65,7 +65,6 @@ from app.agents import (
     sql_reviewer_agent,
 )
 
-_, project_id = google.auth.default()
 os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
 os.environ["GOOGLE_CLOUD_LOCATION"] = "global"
 os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
@@ -88,8 +87,8 @@ root_agent = Agent(
         "Answers natural-language analytics questions about Rossmann Store Sales "
         "data by orchestrating a pipeline of specialised sub-agents."
     ),
-    instruction="""You are the orchestrator of a data analytics pipeline for the
-Rossmann Store Sales dataset stored in BigQuery (project: adk-test-490812,
+    instruction=f"""You are the orchestrator of a data analytics pipeline for the
+Rossmann Store Sales dataset stored in BigQuery (project: {project_id},
 dataset: rossmann_kaggle).
 
 When you receive an analytics question, execute the following pipeline in order.
