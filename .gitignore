@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Environments
+.env
+.venv
+.venv*/
+env/
+venv/
+
+# Terraform
+.terraform/
+.terraform*/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Misc
+tmp*
+*.log
