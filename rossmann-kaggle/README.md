@@ -12,9 +12,11 @@ One-time setup that uploads Rossmann Store Sales CSV files to Google Cloud Stora
 
 | File | Description |
 |---|---|
-| `train.csv` | Historical daily sales data (source: Kaggle `train.csv`) |
-| `store.csv` | Store metadata — types, assortment, competition, promotions (source: Kaggle `store.csv`) |
+| `train.csv` | Historical daily sales data (source: Kaggle `train.csv`) — **not in repo, download manually** |
+| `store.csv` | Store metadata — types, assortment, competition, promotions (source: Kaggle `store.csv`) — **not in repo, download manually** |
 | `create-bq-tables.sql` | DDL script that creates two external BQ tables pointing to the GCS files |
+
+> **CSV files are excluded from the repository** (large binary data). After cloning, download them from the [Rossmann Store Sales Kaggle competition](https://www.kaggle.com/competitions/rossmann-store-sales/data) and place `train.csv` and `store.csv` in this directory before proceeding to Step 3.
 
 ---
 
